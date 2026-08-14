@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Consignment — Drag-and-Drop File Upload with Backend Storage</title>
+<meta name="description" content="Consignment is a drag-and-drop file and image upload interface with live progress, validation, and real backend storage — upload a file and see it stored, previewed, and ready to download." />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Consignment — File Intake" />
+<meta property="og:description" content="A drag-and-drop upload UI connected to real backend storage, with progress, validation, and instant previews." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="masthead">
+  <div class="masthead__eyebrow">Intake &amp; Storage · Form C-7</div>
+  <h1 class="masthead__title">Consignment</h1>
+  <p class="masthead__sub">Every file gets logged, stamped, and shelved. Drop something below to open a manifest.</p>
+</header>
+
+<main class="deck">
+
+  <section class="ledger" aria-labelledby="dropzone-label">
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="dropzone-hint">
+      <input type="file" id="fileInput" class="visually-hidden" accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.pdf" />
+      <div class="dropzone__stitch"></div>
+      <svg class="dropzone__icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 8 L32 40 M32 8 L20 20 M32 8 L44 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 40 L12 50 C12 52.2 13.8 54 16 54 L48 54 C50.2 54 52 52.2 52 50 L52 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p id="dropzone-label" class="dropzone__title">Drag a file into the tray</p>
+      <p id="dropzone-hint" class="dropzone__hint">or <button type="button" id="browseBtn" class="link-btn">choose one from your files</button></p>
+      <p class="dropzone__rules">PNG · JPG · GIF · WEBP · SVG · PDF — up to 10&nbsp;MB</p>
+    </div>
+
+    <div id="stagingCard" class="staging-card is-hidden">
+      <div class="staging-card__preview" id="stagingPreview"></div>
+      <div class="staging-card__info">
+        <p class="staging-card__name" id="stagingName">—</p>
+        <p class="staging-card__meta" id="stagingMeta">—</p>
+
+        <div class="progress" id="progressWrap" aria-hidden="true">
+          <div class="progress__track">
+            <div class="progress__fill" id="progressFill"></div>
+          </div>
+          <span class="progress__pct" id="progressPct">0%</span>
+        </div>
+
+        <p class="staging-card__error" id="stagingError"></p>
+
+        <div class="staging-card__actions" id="stagingActions">
+          <button type="button" class="btn btn--primary" id="submitBtn">Send to storage</button>
+          <button type="button" class="btn btn--ghost" id="cancelBtn">Discard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifest" aria-labelledby="manifest-title">
+    <div class="manifest__head">
+      <h2 id="manifest-title">Manifest</h2>
+      <span class="manifest__count" id="fileCount">0 items</span>
+    </div>
+    <div id="fileGrid" class="manifest__grid"></div>
+    <p id="emptyState" class="manifest__empty">Nothing on the shelf yet. Uploaded files will land here, stamped and ready.</p>
+  </section>
+
+</main>
+
+<template id="fileCardTemplate">
+  <article class="item">
+    <div class="item__thumb"></div>
+    <div class="item__stamp">RECEIVED</div>
+    <div class="item__body">
+      <p class="item__name"></p>
+      <p class="item__meta"></p>
+      <div class="item__row">
+        <a class="item__link" target="_blank" rel="noopener">Open file ↗</a>
+        <button type="button" class="item__delete" title="Remove from storage">Remove</button>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: consignment-upload
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # PORT is provided automatically by Render — app.js already reads
+      # process.env.PORT, so no action needed there.
+
+    # NOTE on storage: Render's free web-service disk is ephemeral — files
+    # written to /uploads will be wiped on every redeploy or restart. Fine
+    # for demoing the deploy itself; for files that need to survive
+    # restarts, either:
+    #   1. Add a Render persistent disk (paid) mounted at ./uploads, or
+    #   2. Swap the multer.diskStorage in app.js for Cloudinary/S3/Firebase.

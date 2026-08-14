@@ -1,0 +1,8 @@
+node_modules/
+uploads/*
+!uploads/.gitkeep
+playwright-report/
+test-results/
+tests/e2e/.tmp-uploads/
+*.log
+.env
